@@ -24,4 +24,11 @@ test.describe('Homepage',()=>{
         // Step 4: the cart page should contain that product's name
         await expect(page.locator('body')).toContainText(productName.trim());
     });
+    test('test if removing item deletes item from cart',async({page})=>{
+        await page.getByRole('button',{name:'Add to Cart'}).first().click()
+        await page.getByRole('link',{name: /cart/i}).click()
+        await expect(page.locator('.remove-btn')).toHaveCount(1);
+        await page.locator('.remove-btn').first().click()
+        await expect(page.locator('.empty-cart p')).toHaveText('Your cart is empty')
+    })
 })
