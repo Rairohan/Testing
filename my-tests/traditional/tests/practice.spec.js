@@ -37,4 +37,11 @@ test.describe('Homepage',()=>{
 
         await expect(page.locator('.product-info h3').first()).toContainText(/keyboard/i)
     })
+    test('Search something that donot exist', async({page})=>{
+        await page.getByPlaceholder('Search products...').fill('Hello')
+        await page.keyboard.press('Enter')
+
+        await expect(page.locator('.product-info h3')).toHaveCount(0)
+        await expect(page.locator('.no-products')).toContainText('No products found matching your criteria.')
+    })
 })
