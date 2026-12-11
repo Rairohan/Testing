@@ -31,4 +31,10 @@ test.describe('Homepage',()=>{
         await page.locator('.remove-btn').first().click()
         await expect(page.locator('.empty-cart p')).toHaveText('Your cart is empty')
     })
+    test('test for searching a product on search bar', async({page})=>{
+        await page.getByPlaceholder('Search products...').fill('keyboard')
+        await page.keyboard.press('Enter')
+
+        await expect(page.locator('.product-info h3').first()).toContainText(/keyboard/i)
+    })
 })
