@@ -44,4 +44,5 @@ test.describe('Homepage',()=>{
         await expect(page.locator('.product-info h3')).toHaveCount(0)
         await expect(page.locator('.no-products')).toContainText('No products found matching your criteria.')
     })
+    
 })
